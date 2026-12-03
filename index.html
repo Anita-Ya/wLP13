@@ -1008,72 +1008,44 @@ body {
 }
 
 /* ==========================================================================
-   SECTION 5: OUR EXPERTS (DOCTOR PROFILES)
+   SECTION 5: EXPERIENCED TOP DOCTORS CAROUSEL
    ========================================================================== */
 .doctor-section {
   background: var(--bg-offwhite);
-  padding: 22px 14px 28px;
+  padding: 22px 12px 28px;
 }
 
-.section-tag-badge {
-  display: inline-block;
-  background: #edf7ed;
-  color: var(--accent-green);
-  border: 1px solid var(--emerald-border);
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 4px 13px;
-  border-radius: var(--radius-full);
-  margin-bottom: 8px;
+.experts-carousel-wrap {
+  position: relative;
+  margin-top: 12px;
 }
 
-.experts-subtitle {
-  font-size: 0.94rem;
-  color: var(--text-body);
-  font-weight: 500;
-  margin-top: 8px;
-}
-
-.experts-list {
+.experts-track {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 4px 2px;
 }
 
-.doctor-card {
+.experts-track::-webkit-scrollbar {
+  display: none;
+}
+
+.expert-photo-card {
+  flex: 0 0 212px;
+  height: 268px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  scroll-snap-align: start;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
   background: #ffffff;
-  border: 1.5px solid var(--border-light);
-  border-top: 4px solid var(--primary-maroon);
-  border-radius: 18px;
-  padding: 15px 14px;
-  box-shadow: 0 6px 20px -4px rgba(123, 30, 30, 0.1);
-  position: relative;
-  overflow: hidden;
 }
 
-.doctor-profile-header {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin-bottom: 12px;
-}
-
-.doctor-img-wrap {
-  position: relative;
-  flex: 0 0 84px;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 3px solid var(--accent-green);
-  box-shadow: 0 4px 14px rgba(46, 125, 50, 0.18);
-  background: linear-gradient(135deg, #edf7ed 0%, #fcf4f4 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.doctor-photo {
+.expert-photo-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1081,172 +1053,109 @@ body {
   display: block;
 }
 
-.doctor-avatar-svg {
-  width: 56px;
-  height: 56px;
-  display: block;
+.expert-card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 40px 11px 11px;
+  background: linear-gradient(
+    to top,
+    rgba(16, 62, 34, 0.94) 0%,
+    rgba(16, 62, 34, 0.7) 58%,
+    rgba(16, 62, 34, 0) 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  color: #ffffff;
 }
 
-.doctor-info {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  flex: 1;
+.expert-card-meta {
+  border-left: 3px solid #4caf50;
+  padding-left: 8px;
   min-width: 0;
 }
 
-.doctor-name-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.doctor-name {
+.expert-card-name {
   font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--primary-maroon);
+  font-size: 0.92rem;
+  font-weight: 700;
   line-height: 1.25;
+  color: #ffffff;
 }
 
-.verified-pill {
+.expert-card-deg {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+.expert-certified-badge {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  background: var(--accent-green);
+  font-size: 0.73rem;
+  font-weight: 600;
   color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: var(--radius-full);
-  letter-spacing: 0.2px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.doctor-qualification {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--text-dark);
-  line-height: 1.3;
+.expert-certified-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
-.doctor-designation {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--accent-green);
-  line-height: 1.3;
-}
-
-.doctor-meta-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 4px;
-}
-
-.doctor-exp-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: #fcf4f4;
-  border: 1px solid var(--primary-maroon-border);
-  color: var(--primary-maroon);
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: var(--radius-full);
-  line-height: 1.25;
-}
-
-/* Quote Box */
-.doctor-quote-box {
-  background: linear-gradient(135deg, #fdfbf7 0%, #f7f2e9 100%);
-  border: 1px solid #e8decb;
-  border-left: 4px solid var(--accent-green);
-  border-radius: 12px;
-  padding: 12px 13px;
-  position: relative;
-}
-
-.quote-mark-icon {
+.experts-nav-btn {
   position: absolute;
-  top: 2px;
-  right: 10px;
-  font-family: Georgia, serif;
-  font-size: 2.6rem;
-  line-height: 1;
-  color: var(--primary-maroon);
-  opacity: 0.12;
-  pointer-events: none;
-}
-
-.doctor-quote-text {
-  font-family: 'Hind', sans-serif;
-  font-size: 0.96rem;
-  line-height: 1.55;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 36px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
   color: var(--text-dark);
-  font-weight: 500;
-  margin: 0;
-  position: relative;
-  z-index: 1;
-}
-
-.doctor-quote-text strong {
-  color: var(--primary-maroon);
-  font-weight: 700;
-}
-
-/* Footer Badges */
-.doctor-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  border-top: 1px solid var(--border-light);
-  padding-top: 12px;
-  margin-top: 14px;
-  gap: 10px;
-}
-
-.footer-check-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--accent-green);
-}
-
-.footer-check-icon {
   font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.experts-nav-btn:hover {
+  background: #ffffff;
+}
+
+.experts-nav-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.experts-nav-prev {
+  left: 4px;
+}
+
+.experts-nav-next {
+  right: 4px;
 }
 
 @media (max-width: 400px) {
-  .doctor-profile-header {
-    gap: 10px;
+  .expert-photo-card {
+    flex: 0 0 192px;
+    height: 244px;
   }
 
-  .doctor-img-wrap {
-    flex: 0 0 74px;
-    width: 74px;
-    height: 74px;
-  }
-
-  .doctor-name {
-    font-size: 1.06rem;
-  }
-
-  .doctor-designation {
-    font-size: 0.83rem;
-  }
-
-  .doctor-exp-pill {
-    font-size: 0.7rem;
-    padding: 2px 7px;
-  }
-
-  .doctor-quote-text {
-    font-size: 0.9rem;
-    line-height: 1.5;
+  .expert-card-name {
+    font-size: 0.86rem;
   }
 }
 
@@ -3393,103 +3302,73 @@ body {
         </div>
       </section>
 
-      <!-- SECTION 5: OUR EXPERTS (DOCTOR PROFILES) -->
+      <!-- SECTION 5: EXPERIENCED TOP DOCTORS -->
       <section class="section doctor-section">
         <div class="section-heading-box">
           <h2 class="section-heading">Our Experts</h2>
           <div class="heading-accent"></div>
-          <p class="experts-subtitle">अनुभवी आयुर्वेदिक डॉक्टरों की टीम का मार्गदर्शन</p>
         </div>
 
-        <div class="experts-list">
-          <!-- Doctor 1 -->
-          <div class="doctor-card">
-            <div class="doctor-profile-header">
-              <div class="doctor-img-wrap">
-                <img src="Images/doctor.avif" alt="डॉ. सुहैल सिद्दीकी - BAMS" class="doctor-photo" loading="lazy">
-              </div>
-              <div class="doctor-info">
-                <div class="doctor-name-row">
-                  <h3 class="doctor-name">डॉ. सुहैल सिद्दीकी</h3>
-                  <span class="verified-pill">✓ Certified</span>
+        <div class="experts-carousel-wrap">
+          <button type="button" class="experts-nav-btn experts-nav-prev" id="expertsPrevBtn" aria-label="Previous doctor">&#8249;</button>
+
+          <div class="experts-track" id="expertsTrack">
+            <!-- Doctor 1 -->
+            <div class="expert-photo-card">
+              <img src="Images/doctor.avif" alt="Dr Suhail Siddiqui - BAMS" class="expert-photo-img" loading="lazy">
+              <div class="expert-card-overlay">
+                <div class="expert-card-meta">
+                  <div class="expert-card-name">Dr Suhail Siddiqui</div>
+                  <div class="expert-card-deg">BAMS</div>
                 </div>
-                <p class="doctor-qualification">B.A.M.S.</p>
-                <p class="doctor-designation">आयुर्वेद कंसल्टेंट, जयपुर</p>
-                <div class="doctor-meta-pills">
-                  <span class="doctor-exp-pill">🩺 12+ वर्ष क्लिनिकल अनुभव</span>
-                </div>
+                <span class="expert-certified-badge">
+                  <svg class="expert-certified-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="6"/>
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                  </svg>
+                  Certified
+                </span>
               </div>
             </div>
-            <div class="doctor-quote-box">
-              <div class="quote-mark-icon">“</div>
-              <p class="doctor-quote-text">
-                “हमने अपने क्लिनिकल अनुभव में देखा है कि <strong>Mirgi Mukti</strong> का रेगुलर उपयोग करने से मरीजों में <strong>दौरे की आवृत्ति में कमी</strong>, <strong>नींद की गुणवत्ता में सुधार</strong> और <strong>मानसिक संतुलन बेहतर</strong> होता है।”
-              </p>
+
+            <!-- Doctor 2 -->
+            <div class="expert-photo-card">
+              <img src="Images/rithambaradoctor-.avif" alt="Dr. Rithambara - BAMS" class="expert-photo-img" loading="lazy">
+              <div class="expert-card-overlay">
+                <div class="expert-card-meta">
+                  <div class="expert-card-name">Dr. Rithambara</div>
+                  <div class="expert-card-deg">BAMS</div>
+                </div>
+                <span class="expert-certified-badge">
+                  <svg class="expert-certified-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="6"/>
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                  </svg>
+                  Certified
+                </span>
+              </div>
+            </div>
+
+            <!-- Doctor 3 -->
+            <div class="expert-photo-card">
+              <img src="Images/abhilasha-doctor-.avif" alt="Dr. Abhilasha Singh - BAMS" class="expert-photo-img" loading="lazy">
+              <div class="expert-card-overlay">
+                <div class="expert-card-meta">
+                  <div class="expert-card-name">Dr. Abhilasha Singh</div>
+                  <div class="expert-card-deg">BAMS</div>
+                </div>
+                <span class="expert-certified-badge">
+                  <svg class="expert-certified-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="6"/>
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                  </svg>
+                  Certified
+                </span>
+              </div>
             </div>
           </div>
 
-          <!-- Doctor 2 -->
-          <div class="doctor-card">
-            <div class="doctor-profile-header">
-              <div class="doctor-img-wrap">
-                <img src="Images/abhilasha-doctor-.avif" alt="डॉ. अभिलाषा सिंह - BAMS" class="doctor-photo" loading="lazy">
-              </div>
-              <div class="doctor-info">
-                <div class="doctor-name-row">
-                  <h3 class="doctor-name">डॉ. अभिलाषा सिंह</h3>
-                  <span class="verified-pill">✓ Certified</span>
-                </div>
-                <p class="doctor-qualification">B.A.M.S.</p>
-                <p class="doctor-designation">न्यूरो-केयर आयुर्वेद विशेषज्ञ, दिल्ली</p>
-                <div class="doctor-meta-pills">
-                  <span class="doctor-exp-pill">🩺 10+ वर्ष क्लिनिकल अनुभव</span>
-                </div>
-              </div>
-            </div>
-            <div class="doctor-quote-box">
-              <div class="quote-mark-icon">“</div>
-              <p class="doctor-quote-text">
-                “इसमें मौजूद <strong>ब्राह्मी, शंखपुष्पी और जटामांसी</strong> जैसी शुद्ध जड़ी-बूटियाँ मस्तिष्क की नसों को शांत कर <strong>तनाव और कमजोरी</strong> को प्राकृतिक रूप से कम करने में सहायक हैं।”
-              </p>
-            </div>
-          </div>
-
-          <!-- Doctor 3 -->
-          <div class="doctor-card">
-            <div class="doctor-profile-header">
-              <div class="doctor-img-wrap">
-                <img src="Images/rithambaradoctor-.avif" alt="डॉ. ऋतंभरा - BAMS" class="doctor-photo" loading="lazy">
-              </div>
-              <div class="doctor-info">
-                <div class="doctor-name-row">
-                  <h3 class="doctor-name">डॉ. ऋतंभरा</h3>
-                  <span class="verified-pill">✓ Certified</span>
-                </div>
-                <p class="doctor-qualification">B.A.M.S.</p>
-                <p class="doctor-designation">वरिष्ठ आयुर्वेदिक चिकित्सक, वाराणसी</p>
-                <div class="doctor-meta-pills">
-                  <span class="doctor-exp-pill">🩺 15+ वर्ष क्लिनिकल अनुभव</span>
-                </div>
-              </div>
-            </div>
-            <div class="doctor-quote-box">
-              <div class="quote-mark-icon">“</div>
-              <p class="doctor-quote-text">
-                “यह फॉर्मूला <strong>100% आयुर्वेदिक और नॉन-हैबिट फॉर्मिंग</strong> है, जिसे नियमित दिनचर्या के साथ सुरक्षित रूप से इस्तेमाल किया जा सकता है।”
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="doctor-card-footer">
-          <div class="footer-check-item">
-            <span class="footer-check-icon">✓</span>
-            <span>आयुर्वेद विशेषज्ञों द्वारा प्रमाणित</span>
-          </div>
-          <div class="footer-check-item">
-            <span class="footer-check-icon">✓</span>
-            <span>क्लिनिकल अनुभव आधारित</span>
-          </div>
+          <button type="button" class="experts-nav-btn experts-nav-next" id="expertsNextBtn" aria-label="Next doctor">&#8250;</button>
         </div>
       </section>
 
@@ -3942,12 +3821,33 @@ body {
 document.addEventListener('DOMContentLoaded', () => {
   initCountdownTimer();
   initIngredientsToggle();
+  initExpertsCarousel();
   initFaqAccordion();
   initStickyBar();
   initLiveBuyerToasts();
   initSmoothScroll();
   initFormValidation();
 });
+
+function initExpertsCarousel() {
+  const track = document.getElementById('expertsTrack');
+  const prevBtn = document.getElementById('expertsPrevBtn');
+  const nextBtn = document.getElementById('expertsNextBtn');
+  if (!track || !prevBtn || !nextBtn) return;
+
+  const getStep = () => {
+    const card = track.querySelector('.expert-photo-card');
+    return card ? card.offsetWidth + 12 : 224;
+  };
+
+  prevBtn.addEventListener('click', () => {
+    track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+  });
+
+  nextBtn.addEventListener('click', () => {
+    track.scrollBy({ left: getStep(), behavior: 'smooth' });
+  });
+}
 
 /* ==========================================================================
    INGREDIENTS SCROLL TO SECTION
