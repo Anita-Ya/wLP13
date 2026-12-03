@@ -1008,11 +1008,11 @@ body {
 }
 
 /* ==========================================================================
-   SECTION 5: DOCTOR ENDORSEMENT
+   SECTION 5: OUR EXPERTS (DOCTOR PROFILES)
    ========================================================================== */
 .doctor-section {
   background: var(--bg-offwhite);
-  padding: 20px 14px 28px;
+  padding: 22px 14px 28px;
 }
 
 .section-tag-badge {
@@ -1020,20 +1020,33 @@ body {
   background: #edf7ed;
   color: var(--accent-green);
   border: 1px solid var(--emerald-border);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  padding: 5px 14px;
+  padding: 4px 13px;
   border-radius: var(--radius-full);
   margin-bottom: 8px;
+}
+
+.experts-subtitle {
+  font-size: 0.94rem;
+  color: var(--text-body);
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.experts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .doctor-card {
   background: #ffffff;
   border: 1.5px solid var(--border-light);
-  border-top: 5px solid var(--primary-maroon);
-  border-radius: 20px;
-  padding: 18px 12px;
-  box-shadow: 0 8px 26px -4px rgba(123, 30, 30, 0.12);
+  border-top: 4px solid var(--primary-maroon);
+  border-radius: 18px;
+  padding: 15px 14px;
+  box-shadow: 0 6px 20px -4px rgba(123, 30, 30, 0.1);
   position: relative;
   overflow: hidden;
 }
@@ -1041,20 +1054,23 @@ body {
 .doctor-profile-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 13px;
+  margin-bottom: 12px;
 }
 
 .doctor-img-wrap {
   position: relative;
-  flex: 0 0 210px;
-  width: 210px;
-  height: 260px;
-  border-radius: 16px;
+  flex: 0 0 84px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
   overflow: hidden;
-  border: 3.5px solid var(--accent-green);
-  box-shadow: 0 8px 24px rgba(123, 30, 30, 0.2);
-  background: #faf8f5;
+  border: 3px solid var(--accent-green);
+  box-shadow: 0 4px 14px rgba(46, 125, 50, 0.18);
+  background: linear-gradient(135deg, #edf7ed 0%, #fcf4f4 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .doctor-photo {
@@ -1065,41 +1081,67 @@ body {
   display: block;
 }
 
-.verified-badge {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: var(--accent-green);
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-align: center;
-  padding: 5px 0;
-  letter-spacing: 0.4px;
+.doctor-avatar-svg {
+  width: 56px;
+  height: 56px;
+  display: block;
 }
 
 .doctor-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   flex: 1;
   min-width: 0;
 }
 
+.doctor-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .doctor-name {
   font-family: var(--font-display);
-  font-size: 1.48rem;
+  font-size: 1.15rem;
   font-weight: 800;
   color: var(--primary-maroon);
-  line-height: 1.2;
+  line-height: 1.25;
+}
+
+.verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--accent-green);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.2px;
+}
+
+.doctor-qualification {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.3;
 }
 
 .doctor-designation {
-  font-size: 1.06rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--accent-green);
-  line-height: 1.35;
+  line-height: 1.3;
+}
+
+.doctor-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
 }
 
 .doctor-exp-pill {
@@ -1109,32 +1151,29 @@ body {
   background: #fcf4f4;
   border: 1px solid var(--primary-maroon-border);
   color: var(--primary-maroon);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  padding: 4px 8px;
-  border-radius: var(--radius-sm);
-  margin-top: 5px;
-  width: fit-content;
-  line-height: 1.3;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  line-height: 1.25;
 }
 
 /* Quote Box */
 .doctor-quote-box {
   background: linear-gradient(135deg, #fdfbf7 0%, #f7f2e9 100%);
-  border: 1.5px solid #e8decb;
-  border-left: 5px solid var(--accent-green);
-  border-radius: 14px;
-  padding: 18px 16px 18px 18px;
+  border: 1px solid #e8decb;
+  border-left: 4px solid var(--accent-green);
+  border-radius: 12px;
+  padding: 12px 13px;
   position: relative;
-  margin-bottom: 16px;
 }
 
 .quote-mark-icon {
   position: absolute;
-  top: 4px;
-  right: 12px;
+  top: 2px;
+  right: 10px;
   font-family: Georgia, serif;
-  font-size: 3.6rem;
+  font-size: 2.6rem;
   line-height: 1;
   color: var(--primary-maroon);
   opacity: 0.12;
@@ -1143,10 +1182,10 @@ body {
 
 .doctor-quote-text {
   font-family: 'Hind', sans-serif;
-  font-size: 1.16rem;
-  line-height: 1.68;
+  font-size: 0.96rem;
+  line-height: 1.55;
   color: var(--text-dark);
-  font-weight: 600;
+  font-weight: 500;
   margin: 0;
   position: relative;
   z-index: 1;
@@ -1154,7 +1193,7 @@ body {
 
 .doctor-quote-text strong {
   color: var(--primary-maroon);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 /* Footer Badges */
@@ -1163,21 +1202,22 @@ body {
   align-items: center;
   justify-content: space-around;
   border-top: 1px solid var(--border-light);
-  padding-top: 14px;
+  padding-top: 12px;
+  margin-top: 14px;
   gap: 10px;
 }
 
 .footer-check-item {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 0.92rem;
+  gap: 6px;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--accent-green);
 }
 
 .footer-check-icon {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
 }
 
 @media (max-width: 400px) {
@@ -1186,27 +1226,27 @@ body {
   }
 
   .doctor-img-wrap {
-    flex: 0 0 185px;
-    width: 185px;
-    height: 235px;
+    flex: 0 0 74px;
+    width: 74px;
+    height: 74px;
   }
 
   .doctor-name {
-    font-size: 1.35rem;
+    font-size: 1.06rem;
   }
 
   .doctor-designation {
-    font-size: 0.98rem;
+    font-size: 0.83rem;
   }
 
   .doctor-exp-pill {
-    font-size: 0.74rem;
-    padding: 3px 6px;
+    font-size: 0.7rem;
+    padding: 2px 7px;
   }
 
   .doctor-quote-text {
-    font-size: 1.05rem;
-    line-height: 1.58;
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
 }
 
@@ -3090,7 +3130,7 @@ body {
     <div class="top-bar">
       <div class="top-bar-inner">
         <span class="warning-pulse"></span>
-        <span class="top-bar-text">सीमित समय ऑफर • <strong>विशेष छूट समाप्त होने में:</strong> <span class="timer-countdown" id="topTimer">14:48</span></span>
+        <span class="top-bar-text"><strong>अभी खरीदें!</strong> ऑफर खत्म होने में सिर्फ <span class="timer-countdown" id="topTimer">04:51</span> मिनट बाकी!</span>
       </div>
     </div>
 
@@ -3353,33 +3393,102 @@ body {
         </div>
       </section>
 
-      <!-- SECTION 5: DOCTOR ENDORSEMENT -->
+      <!-- SECTION 5: OUR EXPERTS (DOCTOR PROFILES) -->
       <section class="section doctor-section">
         <div class="section-heading-box">
-          <h2 class="section-heading">किन लोगों को मिलेगा "Mirgi Mukti Capsule" से सीधा फायदा?</h2>
+          <h2 class="section-heading">Our Experts</h2>
           <div class="heading-accent"></div>
+          <p class="experts-subtitle">अनुभवी आयुर्वेदिक डॉक्टरों की टीम का मार्गदर्शन</p>
         </div>
 
-        <div class="doctor-card">
-          <div class="doctor-profile-header">
-            <div class="doctor-img-wrap">
-              <img src="Images/doctor.avif" alt="डॉ. आदित्य मेहरा - आयुर्वेद कंसल्टेंट" class="doctor-photo" loading="lazy">
-              <span class="verified-badge">✓ Verified</span>
-            </div>
-            <div class="doctor-info">
-              <h3 class="doctor-name">डॉ. आदित्य मेहरा</h3>
-              <p class="doctor-designation">आयुर्वेद कंसल्टेंट, जयपुर</p>
-              <div class="doctor-exp-pill">
-                <span>🩺 क्लिनिकल अनुभव प्रमाणित</span>
+        <div class="experts-list">
+          <!-- Doctor 1 -->
+          <div class="doctor-card">
+            <div class="doctor-profile-header">
+              <div class="doctor-img-wrap">
+                <img src="Images/doctor.avif" alt="डॉ. सुहैल सिद्दीकी - BAMS" class="doctor-photo" loading="lazy">
               </div>
+              <div class="doctor-info">
+                <div class="doctor-name-row">
+                  <h3 class="doctor-name">डॉ. सुहैल सिद्दीकी</h3>
+                  <span class="verified-pill">✓ Certified</span>
+                </div>
+                <p class="doctor-qualification">B.A.M.S.</p>
+                <p class="doctor-designation">आयुर्वेद कंसल्टेंट, जयपुर</p>
+                <div class="doctor-meta-pills">
+                  <span class="doctor-exp-pill">🩺 12+ वर्ष क्लिनिकल अनुभव</span>
+                </div>
+              </div>
+            </div>
+            <div class="doctor-quote-box">
+              <div class="quote-mark-icon">“</div>
+              <p class="doctor-quote-text">
+                “हमने अपने क्लिनिकल अनुभव में देखा है कि <strong>Mirgi Mukti</strong> का रेगुलर उपयोग करने से मरीजों में <strong>दौरे की आवृत्ति में कमी</strong>, <strong>नींद की गुणवत्ता में सुधार</strong> और <strong>मानसिक संतुलन बेहतर</strong> होता है।”
+              </p>
             </div>
           </div>
 
-          <div class="doctor-quote-box">
-            <div class="quote-mark-icon">“</div>
-            <p class="doctor-quote-text">
-              “हमने अपने क्लिनिकल अनुभव में देखा है कि <strong>Mirgi Mukti</strong> का रेगुलर उपयोग करने से मरीजों में <strong>दौरे की आवृत्ति में कमी</strong>, <strong>नींद की गुणवत्ता में सुधार</strong> और <strong>मानसिक संतुलन बेहतर</strong> होता है।”
-            </p>
+          <!-- Doctor 2 -->
+          <div class="doctor-card">
+            <div class="doctor-profile-header">
+              <div class="doctor-img-wrap">
+                <img src="Images/abhilasha-doctor-.avif" alt="डॉ. अभिलाषा सिंह - BAMS" class="doctor-photo" loading="lazy">
+              </div>
+              <div class="doctor-info">
+                <div class="doctor-name-row">
+                  <h3 class="doctor-name">डॉ. अभिलाषा सिंह</h3>
+                  <span class="verified-pill">✓ Certified</span>
+                </div>
+                <p class="doctor-qualification">B.A.M.S.</p>
+                <p class="doctor-designation">न्यूरो-केयर आयुर्वेद विशेषज्ञ, दिल्ली</p>
+                <div class="doctor-meta-pills">
+                  <span class="doctor-exp-pill">🩺 10+ वर्ष क्लिनिकल अनुभव</span>
+                </div>
+              </div>
+            </div>
+            <div class="doctor-quote-box">
+              <div class="quote-mark-icon">“</div>
+              <p class="doctor-quote-text">
+                “इसमें मौजूद <strong>ब्राह्मी, शंखपुष्पी और जटामांसी</strong> जैसी शुद्ध जड़ी-बूटियाँ मस्तिष्क की नसों को शांत कर <strong>तनाव और कमजोरी</strong> को प्राकृतिक रूप से कम करने में सहायक हैं।”
+              </p>
+            </div>
+          </div>
+
+          <!-- Doctor 3 -->
+          <div class="doctor-card">
+            <div class="doctor-profile-header">
+              <div class="doctor-img-wrap">
+                <img src="Images/rithambaradoctor-.avif" alt="डॉ. ऋतंभरा - BAMS" class="doctor-photo" loading="lazy">
+              </div>
+              <div class="doctor-info">
+                <div class="doctor-name-row">
+                  <h3 class="doctor-name">डॉ. ऋतंभरा</h3>
+                  <span class="verified-pill">✓ Certified</span>
+                </div>
+                <p class="doctor-qualification">B.A.M.S.</p>
+                <p class="doctor-designation">वरिष्ठ आयुर्वेदिक चिकित्सक, वाराणसी</p>
+                <div class="doctor-meta-pills">
+                  <span class="doctor-exp-pill">🩺 15+ वर्ष क्लिनिकल अनुभव</span>
+                </div>
+              </div>
+            </div>
+            <div class="doctor-quote-box">
+              <div class="quote-mark-icon">“</div>
+              <p class="doctor-quote-text">
+                “यह फॉर्मूला <strong>100% आयुर्वेदिक और नॉन-हैबिट फॉर्मिंग</strong> है, जिसे नियमित दिनचर्या के साथ सुरक्षित रूप से इस्तेमाल किया जा सकता है।”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="doctor-card-footer">
+          <div class="footer-check-item">
+            <span class="footer-check-icon">✓</span>
+            <span>आयुर्वेद विशेषज्ञों द्वारा प्रमाणित</span>
+          </div>
+          <div class="footer-check-item">
+            <span class="footer-check-icon">✓</span>
+            <span>क्लिनिकल अनुभव आधारित</span>
           </div>
         </div>
       </section>
@@ -3863,11 +3972,11 @@ function initCountdownTimer() {
   const timerEl = document.getElementById('topTimer');
   if (!timerEl) return;
 
-  let totalSeconds = 14 * 60 + 48;
+  let totalSeconds = 4 * 60 + 51;
 
   setInterval(() => {
     if (totalSeconds <= 0) {
-      totalSeconds = 15 * 60;
+      totalSeconds = 5 * 60;
     } else {
       totalSeconds--;
     }
